@@ -38,12 +38,10 @@
       }
     ]
   },
-  "disableAutoMode": "disable",
   "permissions": {
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable",
-    "allow": [],
-    "ask": [
+    "allow": [
       "mcp__nurture"
     ],
     "deny": [

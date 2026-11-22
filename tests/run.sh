@@ -28,10 +28,12 @@ check 'personal folders and skill aliases ignored' sh -c '
     [ -z "$(git ls-files -- "$name")" ] || exit 1
   done'
 check 'no tracked Git symlinks' sh -c '! git ls-files --stage | grep "^120000 "'
-check 'server ask rule, no Nurture allow or tool rules' sh -c '
-  grep -F "\"mcp__nurture\"" .claude/settings.json >/dev/null &&
-  ! grep -E "mcp__nurture__" .claude/settings.json >/dev/null &&
-  grep -F "\"allow\": []" .claude/settings.json >/dev/null'
+# Nurture marks every write tool with anthropic/requiresUserInteraction, which
+# prompts on every call even under an allow rule or Auto mode. Reads pass.
+check 'server allow rule only, no ask or per-tool Nurture rules' sh -c '
+  tr -d " \n" < .claude/settings.json | grep -F "\"allow\":[\"mcp__nurture\"]" >/dev/null &&
+  ! grep -F "\"ask\"" .claude/settings.json >/dev/null &&
+  ! grep -E "mcp__nurture__" .claude/settings.json >/dev/null'
 while IFS= read -r rule; do
   check "preserved protection $rule" grep -Fq "$rule" .claude/settings.json
 done < tests/key-denials.txt
@@ -43,7 +45,7 @@ check 'startup, resume and guarded prompt hooks use documented fields' sh -c '
   grep -F "\"onFailure\": \"block\"" .claude/settings.json >/dev/null &&
   grep -F "\"UserPromptSubmit\"" .claude/settings.json >/dev/null &&
   grep -F "\"disableBypassPermissionsMode\": \"disable\"" .claude/settings.json >/dev/null &&
-  grep -F "\"disableAutoMode\": \"disable\"" .claude/settings.json >/dev/null'
+  ! grep -F "disableAutoMode" .claude/settings.json >/dev/null'
 check 'all commands have fallback and confirmation instructions' sh -c '
   for file in .claude/skills/*/SKILL.md; do
     grep -F "guides/browser.md" "$file" >/dev/null || exit 1

@@ -1,5 +1,10 @@
 # Changes
 
+## 1.1.2
+
+- Nurture lookups no longer ask for confirmation. Every Nurture change still shows a confirmation box each time, because Nurture marks those tools as needing approval.
+- Auto mode is available again, so routine steps in this folder stop asking for permission.
+
 ## 1.1.1
 
 - Fixed the private key box on Windows. Cancelling the box and a box failure now give different messages, with a safe failure line to send Dan.
