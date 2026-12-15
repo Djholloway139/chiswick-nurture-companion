@@ -3,6 +3,17 @@
 set +x
 set -o pipefail
 umask 077
+doctor_version() {
+  local version status
+  version=$(claude --version 2>/dev/null); status=$?
+  if [ "$status" -ne 0 ]; then
+    printf 'UNKNOWN Claude Code: version command failed (exit %s); ask IT\n' "$status"
+  elif [[ "$version" =~ ([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
+    printf 'OK Claude Code: %s (version information only; verify client features in /setup)\n' "${BASH_REMATCH[0]}"
+  else
+    printf 'UNKNOWN Claude Code: version not readable; ask IT\n'
+  fi
+}
 doctor_header_helper() {
   local label=$1 shell=$2 statuses batch_dir batch_path encoded reason
   # Parse the byte stream directly. Shell variables can discard NUL bytes and
@@ -48,15 +59,12 @@ doctor_header_helper() {
   # Neither stdout nor stderr from the command is ever displayed.
 }
 main() {
-  local root os version prefix branch origin reply code body verdict reason work state note file name helper_command
+  local root os prefix branch origin reply code body verdict reason work state note file name helper_command
   root=$(cd "$(dirname "$0")/.." && pwd -P) || return 1
   . "$root/scripts/transport.sh"
   os=$(uname -s)
   case "$os" in Darwin) printf 'OK OS: macOS\n' ;; MINGW*|MSYS*) printf 'OK OS: Windows Git Bash\n' ;; *) printf 'UNKNOWN OS: use macOS or Git Bash\n' ;; esac
-  version=$(claude --version 2>/dev/null)
-  if [[ "$version" =~ ([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
-    printf 'OK Claude Code: %s (version information only; verify client features in /setup)\n' "${BASH_REMATCH[0]}"
-  else printf 'UNKNOWN Claude Code: version not readable; ask IT\n'; fi
+  doctor_version
   if command -v git >/dev/null 2>&1; then
     printf 'OK Git: installed\n'
   else printf 'MISSING Git: install Git for Windows or Mac command line tools\n'; fi
@@ -85,7 +93,7 @@ main() {
   fi
   state=unknown; note='access and identity not verified; use /setup live discovery'
   if ! transport_key_ok; then
-    printf 'MISSING NURTURE_API_KEY: missing or unsafe; run bash scripts/save-key.sh so Bela can paste it into the pop-up box\n'
+    printf 'MISSING NURTURE_API_KEY: missing or unsafe; run bash scripts/save-key.sh so you can paste it into the pop-up box\n'
   elif ! command -v curl >/dev/null 2>&1; then
     printf 'MISSING curl: ask IT to restore the standard shell tools\n'
   else

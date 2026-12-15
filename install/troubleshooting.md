@@ -17,4 +17,4 @@ Tell Claude exactly which check failed, without including passwords, keys or cli
 
 If `/help` shows Claude help, use `/nurture-help` for this kit. Use `/setup` for this kit's doctor; Claude also has its own built-in doctor.
 
-Windows, live MCP permissions and Chrome installation must be checked on Bela's actual machine. Offline tests cannot prove those work.
+Windows, live MCP permissions and Chrome installation must be checked on the signed-in person's actual machine. Offline tests cannot prove those work.

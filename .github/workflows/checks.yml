@@ -25,3 +25,5 @@ jobs:
         run: sh tests/run.sh
       - name: Upload tests with fake transport
         run: sh tests/upload.sh
+      - name: Launcher reproduction and diagnostic status
+        run: sh tests/doctor-version.sh

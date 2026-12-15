@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run by Bela from Git Bash or Terminal before a Codex session.
+# Run by the signed-in person from Git Bash or Terminal before a Codex session.
 set +x
 root=$(cd "$(dirname "$0")/.." && pwd -P) || exit 1
 cd "$root" || exit 1

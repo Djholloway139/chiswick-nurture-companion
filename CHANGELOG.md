@@ -1,8 +1,34 @@
 # Changes
 
+## 1.2.0
+
+- Detect upload MIME with the system file reader, falling back to application/octet-stream and retaining the real filename and extension. Supported formats remain server-owned; a format refusal stops without retry.
+
+- Stream encoded bytes outside awk, validating the small metadata envelope and the published encoded-length bound.
+- Poll for the worker-created document before reporting a queued, not-yet-filed upload; later checks use get_document without uploading again.
+- Strip both Windows and Unix directory separators from default Library names.
+- Use the signed-in person's own identity, key and role; named reviewers keep confirmations, acceptance and audit closure in the dashboard.
+- Remove unreproduced Windows launcher fallback branches; retain only the reproduced exit-status fix.
+
+- Fixed the doctor reporting a numeric version as OK after a failed launcher command. Retain the reported launcher exit status; version checks remain diagnostic. Real Windows execution remains unverified.
+
+- Restored local-file uploads using live published schemas, the fixed protected REST route, reservation receipts and get_document readback. Queued and unconfirmed outcomes require checking before retry.
+- Kept reviewer checklist lines and named-input confirmations human-only, including Chrome, while retaining automatic approved-reference and system-receipt capture.
+- Added optional subject and existing topic suggestions from complete live vocabulary and valid team choices, without blocking upload or manual filing when suggestions are unavailable.
+- Follow task next_cursor pages with unchanged filters and inclusive tenant-local due bounds; URL-encode REST cursors.
+- Guide each person to their own connection key, with private entry and live permission discovery.
+
+- Kept every-write chat confirmation in Codex, protected removal, cancellation, restoration and outside sends, and aligned the remaining command guides.
+- Added complete reader continuation, private path handling, hash-prompt explanation and a filing/deletion injection fixture.
+
+- File existing and newly uploaded Library documents from the whole verified local original and complete live guidance, then confirm and read back the saved metadata.
+- Read files containing patient details without a preliminary question; never repeat, quote or store those details. Unreadable pages use the dropdowns.
+- Confirm writes derived from tool or file text in chat. Ordinary Claude Code writes fully specified by the signed-in person need no extra yes. Browser deletes remain that person's own clicks.
+- Keep filing choices after stale refusals and review refreshed metadata and guidance before another save.
+
 ## 1.1.2
 
-- Nurture lookups no longer ask for confirmation. Every Nurture change still shows a confirmation box each time, because Nurture marks those tools as needing approval.
+- Nurture lookups no longer ask for confirmation. At that release, Nurture marked writes for confirmation boxes. This historical behaviour is not a current promise: discover live confirmation rules, apply AGENTS.md and keep confirmations, acceptance and audit closure with the named reviewer in the dashboard.
 - Auto mode is available again, so routine steps in this folder stop asking for permission.
 
 ## 1.1.1
@@ -29,5 +55,5 @@
 - Blocked prompts after incomplete startup or an update that needs a new session.
 - Made Codex link failure a warning for Claude Code and a stop for Codex.
 - Clarified desktop browser setup, personal key preparation and local installation folders.
-- Removed the copied byte upload adapter pending published request and receipt schemas; local uploads use Chrome.
+- At that release, removed the copied byte upload adapter while request and receipt schemas were unpublished. The 1.2.0 helper now reads the published schemas; Chrome remains the approved fallback.
 - Removed result comments for successful reads and writes; failed or partial writes still get task comments.

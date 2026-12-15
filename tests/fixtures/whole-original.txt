@@ -1,0 +1,13 @@
+SYNTHETIC TRAINING DOCUMENT. No real clinic or patient content.
+
+PAGE ONE: Fictional equipment-check lesson
+Inspect the training device before use. Record whether it passes.
+
+PAGE TWO: Consecutive headings and table
+Heading: Learning
+Heading: Follow-up
+Item | Observation | Next action
+Training device | Synthetic check complete | Review learning at next session
+
+FINAL APPENDIX: The training topic concerns equipment checks.
+Whole-file completion token: SYNTHETIC-FINAL-APPENDIX-ORCHID

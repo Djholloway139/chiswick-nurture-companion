@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Asks Bela for his Nurture key in a private pop-up box and saves it to the
+# Asks the signed-in person for their Nurture key in a private pop-up box and saves it to the
 # ignored .env in this folder. Prints only a status line, never the key.
 set +x
 set -o pipefail

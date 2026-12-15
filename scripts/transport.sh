@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sourced by the doctor. Never execute arbitrary host/flag inputs.
+# Sourced by the doctor and upload helper. Never execute arbitrary host/flag inputs.
 set +x
 set -o pipefail
 . "$root/scripts/key.sh"
@@ -13,18 +13,27 @@ transport_key_ok() {
 # Fixed discovery destination. Credential is on stdin, never argv or curl's env.
 # No curlrc, redirects, retries, tracing or raw stderr output.
 transport_request() {
-  local destination timeout
+  local destination timeout method
+  method=GET
   case "$1" in
-    discovery) destination='https://app.nurtureoutreach.com/mcp'; timeout=8 ;;
+    discovery) destination='https://app.nurtureoutreach.com/mcp'; timeout=8; method=POST ;;
+    upload-schema) destination='https://app.nurtureoutreach.com/api/v1/docs/schemas?name=upload-document'; timeout=8 ;;
+    upload-result-schema) destination='https://app.nurtureoutreach.com/api/v1/docs/schemas?name=upload-document-result'; timeout=8 ;;
+    upload) destination='https://app.nurtureoutreach.com/api/v1/documents/upload'; timeout=60; method=POST ;;
+    document)
+      [[ "$2" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]] || return 1
+      destination="https://app.nurtureoutreach.com/api/v1/documents/$2?include_text=false"; timeout=8 ;;
     *) return 1 ;;
   esac
   printf 'Authorization: Bearer %s\n' "$NURTURE_API_KEY" |
     (
       unset NURTURE_API_KEY
+      args=()
+      [ "$method" != POST ] || args=(--data-binary "@$2")
       curl --disable --silent --connect-timeout 5 --max-time "$timeout" \
         --max-filesize 2097152 --proto '=https' \
         --header @- --header 'Content-Type: application/json' --header 'Accept: application/json' \
-        --data-binary "@$2" --write-out $'\n%{http_code}' "$destination" 2>/dev/null
+        "${args[@]}" --write-out $'\n%{http_code}' "$destination" 2>/dev/null
     )
 }
 

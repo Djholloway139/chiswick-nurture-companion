@@ -27,7 +27,9 @@ scan() {
         while(match(rest,/(vals|types|sizes)\["\/[^"]*"\]/)) {
           token=substr(rest,RSTART,RLENGTH)
           sub(/^[^"]*"/,"",token); sub(/"\]$/,"",token)
-          if(token !~ /^\/(jsonrpc|id|session_id|error(\/message)?|result(\/tools|\/nextCursor|\/isError|\/content\/0\/text)?)$/)
+          # type and anyOf inspect the fetched JSON Schema envelope. They are
+          # schema vocabulary, not a copied application receipt shape.
+          if(token !~ /^\/(type|anyOf|jsonrpc|id|session_id|error(\/message)?|result(\/tools|\/nextCursor|\/isError|\/content\/0\/text)?)$/)
             flag("application field in protocol parser")
           rest=substr(rest,RSTART+RLENGTH)
         }
