@@ -1,6 +1,6 @@
 #!/bin/sh
 # Launcher-status regressions. Synthetic versions only, no key or network.
-# Windows launcher discovery awaits the reported installation and failure evidence.
+# Real installed launchers are covered by tests/launcher-real.sh in the checks workflow.
 set -u
 unset NURTURE_API_KEY
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P) || exit 1
@@ -36,6 +36,10 @@ output=$(TEST_VERSION_STATUS=7 version_check)
 check 'failed direct launcher with numeric stdout remains unknown' 'UNKNOWN Claude Code:'
 check 'failed direct launcher reports exit status' 'version command failed (exit 7)'
 check 'failed version read does not stop other diagnostics' 'MISSING NURTURE_API_KEY:'
-printf 'NOT RUN Windows launcher discovery and native execution: no Windows failure has been reproduced; awaiting the actual claude --version output. No MSYS executable symlinks are used here.\n'
+check 'missing VERSION is reported, not guessed' 'UNKNOWN Companion: VERSION missing or invalid'
+printf '1.2.0\n' > "$scratch/kit/VERSION"
+output=$(version_check)
+check 'companion release shown from VERSION' 'OK Companion: 1.2.0'
+printf 'NOTE Real launchers (npm shim and native install, Windows and Mac) are checked by tests/launcher-real.sh in the checks workflow, not here.\n'
 printf 'RESULT %s passed, %s failed\n' "$passed" "$failed"
 [ "$failed" -eq 0 ]

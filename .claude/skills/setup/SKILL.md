@@ -6,7 +6,7 @@ description: Check setup, doctor and live coverage for every Nurture command.
 
 Read AGENTS.md first. Use live discovery, guides/browser.md and guides/recording.md throughout.
 
-Run `bash scripts/doctor.sh`. It uses tools/list only, never a write probe. Show the installed Claude Code version as diagnostic information, never a minimum-version refusal. If it is unreadable, report that gap and continue the independent setup checks. The prompt hook needs Claude Code 2.1.295 or later for fail-closed hook errors, verified in local documentation and the 2.1.296 bundle; see guides/hook-contract.md. Verify the actual prompt block, project skills and server ask rules on the signed-in person's machine before saying setup is ready.
+Run `bash scripts/doctor.sh`. It uses tools/list only, never a write probe. Tell the signed-in person the companion release from its Companion line. Show the installed Claude Code version as diagnostic information, never a minimum-version refusal. If it is unreadable, report that gap and continue the independent setup checks. The prompt hook needs Claude Code 2.1.295 or later for fail-closed hook errors, verified in local documentation and the 2.1.296 bundle; see guides/hook-contract.md. Verify the actual prompt block, project skills and server ask rules on the signed-in person's machine before saying setup is ready.
 
 Inspect the live tool list and each relevant description/schema. Discover a non-secret workspace/person identity read when present; otherwise have the signed-in person verify their workspace and themselves in Chrome through get_tutorial. Never infer identity or effective permissions from discovery. Do not probe writes to test access.
 

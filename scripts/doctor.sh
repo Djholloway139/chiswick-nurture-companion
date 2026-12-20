@@ -59,11 +59,14 @@ doctor_header_helper() {
   # Neither stdout nor stderr from the command is ever displayed.
 }
 main() {
-  local root os prefix branch origin reply code body verdict reason work state note file name helper_command
+  local root os version prefix branch origin reply code body verdict reason work state note file name helper_command
   root=$(cd "$(dirname "$0")/.." && pwd -P) || return 1
   . "$root/scripts/transport.sh"
   os=$(uname -s)
   case "$os" in Darwin) printf 'OK OS: macOS\n' ;; MINGW*|MSYS*) printf 'OK OS: Windows Git Bash\n' ;; *) printf 'UNKNOWN OS: use macOS or Git Bash\n' ;; esac
+  if version=$(cat "$root/VERSION" 2>/dev/null) && [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    printf 'OK Companion: %s\n' "$version"
+  else printf 'UNKNOWN Companion: VERSION missing or invalid; send this line to Dan\n'; fi
   doctor_version
   if command -v git >/dev/null 2>&1; then
     printf 'OK Git: installed\n'

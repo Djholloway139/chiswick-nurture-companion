@@ -10,7 +10,8 @@
 - Use the signed-in person's own identity, key and role; named reviewers keep confirmations, acceptance and audit closure in the dashboard.
 - Remove unreproduced Windows launcher fallback branches; retain only the reproduced exit-status fix.
 
-- Fixed the doctor reporting a numeric version as OK after a failed launcher command. Retain the reported launcher exit status; version checks remain diagnostic. Real Windows execution remains unverified.
+- Fixed the doctor reporting a numeric version as OK after a failed launcher command. Retain the reported launcher exit status; version checks remain diagnostic. The checks now install real Claude Code on Windows and Mac (npm and native installer) and confirm the version is read.
+- The set-up check now shows the installed companion release.
 
 - Restored local-file uploads using live published schemas, the fixed protected REST route, reservation receipts and get_document readback. Queued and unconfirmed outcomes require checking before retry.
 - Kept reviewer checklist lines and named-input confirmations human-only, including Chrome, while retaining automatic approved-reference and system-receipt capture.
